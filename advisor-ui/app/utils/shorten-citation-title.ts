@@ -9,6 +9,8 @@ export function shortenCitationTitle (title: string): string {
   const suffixes = [
     ' - Microsoft Learn',
     ' | Microsoft Learn',
+    ' - Microsoft Docs',
+    ' | Microsoft Docs',
     ' - Azure Architecture Center',
     ' - Azure Kubernetes Service',
     ' - Azure',

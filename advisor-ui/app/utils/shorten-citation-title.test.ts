@@ -10,6 +10,14 @@ describe('shortenCitationTitle', () => {
     expect(shortenCitationTitle('Core Concepts | Microsoft Learn')).toBe('Core Concepts')
   })
 
+  it('strips " - Microsoft Docs" suffix', () => {
+    expect(shortenCitationTitle('AKS Networking - Microsoft Docs')).toBe('AKS Networking')
+  })
+
+  it('strips " | Microsoft Docs" suffix', () => {
+    expect(shortenCitationTitle('Core Concepts | Microsoft Docs')).toBe('Core Concepts')
+  })
+
   it('strips " - Azure Architecture Center" suffix', () => {
     expect(shortenCitationTitle('Baseline Architecture for an AKS Cluster - Azure Architecture Center'))
       .toBe('Baseline Architecture for an AKS Cluster')
@@ -28,6 +36,17 @@ describe('shortenCitationTitle', () => {
   it('handles combined suffix and abbreviation', () => {
     expect(shortenCitationTitle('Azure Kubernetes Service (AKS) Core Concepts - Microsoft Learn'))
       .toBe('AKS Core Concepts')
+  })
+
+  it('handles combined Microsoft Docs suffix and abbreviation', () => {
+    expect(shortenCitationTitle('Azure Kubernetes Service (AKS) Core Concepts | Microsoft Docs'))
+      .toBe('AKS Core Concepts')
+  })
+
+  it('leaves "Microsoft Docs" in the middle of titles', () => {
+    expect(shortenCitationTitle('Microsoft Docs for Azure Kubernetes Service')).toBe(
+      'Microsoft Docs for AKS'
+    )
   })
 
   it('replaces "Azure Container Registry (ACR)" with "ACR"', () => {
